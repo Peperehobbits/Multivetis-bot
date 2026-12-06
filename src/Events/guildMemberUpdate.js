@@ -31,6 +31,7 @@ module.exports = async (bot, oldMember, newMember) => {
 	);
 
 	const executor = channelLog?.executor;
+	bot.function.botLogsFile.debug(`Peut-être que les infos concernant le crash qui arrive du à un edge case sont ici !\nExecutor : ${executor}`)
 	const MemberUpdateEmbed = new Discord.EmbedBuilder()
 		.setColor(process.env.BOT_COLOR)
 		.setAuthor({
