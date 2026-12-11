@@ -11,7 +11,7 @@
   "license": "LGPL-3.0-or-later",
   "dependencies": {
     "@discordjs/rest": "2.6.3",
-    "canvas": "3.2.3",
+    "canvas": "3.2.4",
     "discord.js": "14.28.1",
     "dotenv": "18.0.10",
     "ms": "2.1.3",
