@@ -20,7 +20,7 @@ module.exports = async (bot, ban) => {
 	const unban = new Discord.ActionRowBuilder()
 		.addComponents(
 			new Discord.ButtonBuilder()
-				.setCustomId(`unban-${ban.user.id}`)
+				.setCustomId(`unban_${ban.user.id}`)
 				.setLabel("Retirer le bannissement")
 				.setStyle(Discord.ButtonStyle.Danger)
 		)
