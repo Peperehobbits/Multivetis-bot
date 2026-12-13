@@ -19,6 +19,6 @@
     "rss-parser": "3.13.0"
   },
   "allowScripts": {
-    "canvas@3.2.3": true
+    "canvas@3.2.4": true
   }
 }
