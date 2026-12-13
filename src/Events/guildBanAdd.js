@@ -3,6 +3,14 @@ const {getGuildConfig} = require("../Fonctions/guildConfig.js");
 
 module.exports = async (bot, ban) => {
 
+	const BanResults = await bot.function.executeQuery(`SELECT * FROM xp WHERE guild = '${ban.guild.id}' AND user = '${ban.user.id}'`, bot)
+
+	if(BanResults.length > 0) {
+		if(BanResults.time === null){
+			await bot.function.executeQuery(`DELETE FROM xp WHERE guild = '${ban.guild.id}' AND user = '${ban.user.id}'`, bot)
+		}
+	}
+
 	const config = await getGuildConfig(bot, ban.guild.id);
 	const logsChannel = ban.guild.channels.cache.get(config.logsChannelSanctions)
 	if (!logsChannel) return;
@@ -40,12 +48,4 @@ module.exports = async (bot, ban) => {
 		.setTimestamp()
 
 	await logsChannel.send({embeds: [BanEmbed], components: [unban]});
-
-	const xpSystemResults = await bot.function.executeQuery(`SELECT * FROM xp WHERE guild = '${ban.guild.id}' AND user = '${ban.user.id}'`, bot)
-
-	if(xpSystemResults.length > 0) {
-		if(xpSystemResults.time !== null){
-			await bot.function.executeQuery(`DELETE FROM xp WHERE guild = '${ban.guild.id}' AND user = '${ban.user.id}'`, bot)
-		}
-	}
 }
