@@ -3,6 +3,14 @@ const {getGuildConfig} = require("../Fonctions/guildConfig.js");
 
 module.exports = async (bot, member) => {
 
+	if(member.displayName.startsWith("deleted")){
+		const xpSystemResults = await bot.function.executeQuery(`SELECT * FROM xp WHERE guild = '${member.guild.id}' AND user = '${member.id}'`, bot)
+
+		if(xpSystemResults.length > 0) {
+			await bot.function.executeQuery(`DELETE FROM xp WHERE guild = '${member.guild.id}' AND user = '${member.id}'`, bot)
+		}
+	}
+
 	const config = await getGuildConfig(bot, member.guild.id);
 	const logsChannel = member.guild.channels.cache.get(config.logsChannelGateway)
 	if (!logsChannel) return;
@@ -20,14 +28,6 @@ module.exports = async (bot, member) => {
 			iconURL: bot.user.displayAvatarURL({dynamic: true})
 		})
 		.setTimestamp()
-
-	if(member.displayName.startsWith("deleted")){
-		const xpSystemResults = await bot.function.executeQuery(`SELECT * FROM xp WHERE guild = '${member.guild.id}' AND user = '${member.id}'`, bot)
-
-		if(xpSystemResults.length > 0) {
-			await bot.function.executeQuery(`DELETE FROM xp WHERE guild = '${member.guild.id}' AND user = '${member.id}'`, bot)
-		}
-	}
 
 	await logsChannel.send({embeds: [removeMember]})
 }

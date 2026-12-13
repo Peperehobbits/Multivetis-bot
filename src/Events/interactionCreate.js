@@ -9,8 +9,7 @@ module.exports = async (bot, interaction) => {
 	if (interaction.type === Discord.InteractionType.ApplicationCommand) {
 
 		const command = bot.commands.get(interaction.commandName);
-		command.run(bot, interaction, interaction.options, bot.db)
-
+		command.run(bot, interaction, interaction.options)
 	}
 
 	if (interaction.isModalSubmit() && interaction.customId === "report") {
@@ -162,12 +161,6 @@ module.exports = async (bot, interaction) => {
 	if (interaction.isButton()) {
 		if (interaction.customId.startsWith("sanctions-list:")) {
 			const match = interaction.customId.match(/^sanctions-list:(\d{17,20}):(\d{17,20}):(\d+)$/);
-			if (!match) {
-				return interaction.reply({
-					content: "Ce bouton de pagination n'est pas valide.",
-					flags: Discord.MessageFlags.Ephemeral,
-				});
-			}
 
 			const [, targetId, requesterId, requestedPageText] = match;
 			if (interaction.user.id !== requesterId) {
@@ -336,13 +329,7 @@ module.exports = async (bot, interaction) => {
 
 		if (interaction.customId.startsWith("unban_") || interaction.customId.startsWith("unban-")) {
 
-			let banId;
-			if(interaction.customId.startsWith("unban_")) {
-				banId = interaction.customId.split("_")[1]
-			} else {
-				banId = interaction.customId.split("-")[1]
-			}
-
+			const banId = interaction.customId.split("_")[1]
 			const member = await interaction.guild.members.fetch(interaction.user.id);
 			if (!member.permissions.has("MANAGE_MESSAGES")) return interaction.reply({
 				content: "Vous ne pouvez pas utiliser ce bouton !",
