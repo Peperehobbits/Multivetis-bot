@@ -3,6 +3,12 @@ const {getGuildConfig} = require("../Fonctions/guildConfig.js");
 
 module.exports = async (bot, ban) => {
 
+	const searchForBanUser = await bot.function.executeQuery(`SELECT * FROM sanctions_list WHERE guildId = '${ban.guild.id}' AND userID = '${ban.user}'`, bot)
+
+	if(searchForBanUser && searchForBanUser.sanctions_type === "TEMPBAN") {
+		await bot.function.executeQuery(`UPDATE sanctions_list SET expired = 1 WHERE guildId = ${ban.guild.id} AND userID = '${ban.user.id}' AND sanctionID = '${searchForBanUser.sanctionID}'`, bot)
+	}
+
 	const config = await getGuildConfig(bot, ban.guild.id);
 	const logsChannel = ban.guild.channels.cache.get(config.logsChannelSanctions)
 	if (!logsChannel) return;
@@ -32,10 +38,4 @@ module.exports = async (bot, ban) => {
 		.setTimestamp()
 
 	await logsChannel.send({embeds: [BanEmbed]})
-
-	const searchForBanUser = await bot.function.executeQuery(`SELECT * FROM sanctions_list WHERE guildId = '${ban.guild.id}' AND userID = '${ban.user}'`, bot)
-
-	if(searchForBanUser && searchForBanUser.sanctions_type === "TEMPBAN") {
-		await bot.function.executeQuery(`UPDATE sanctions_list SET expired = 1 WHERE guildId = ${ban.guild.id} AND userID = '${ban.user.id}' AND sanctionID = '${searchForBanUser.sanctionID}'`, bot)
-	}
 }
